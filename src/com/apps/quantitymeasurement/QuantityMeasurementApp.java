@@ -2,111 +2,48 @@ package com.apps.quantitymeasurement;
 
 public class QuantityMeasurementApp {
 
-    /*
-     * QuantityMeasurementApp - UC2: Inches measurement equality
-     *
-     * This class is responsible for checking the equality of two numerical values
-     * measured in feet and inches in the Quantity Measurement Application.
-     */
+    // Generic method to demonstrate Length equality check
+    public static boolean demonstrateLengthEquality(
+            Length length1,
+            Length length2) {
 
-    // Inner class to represent Feet measurement
-    public static class Feet {
-        private final double value;
-
-        public Feet(double value) {
-            if (Double.isNaN(value)) {
-                throw new IllegalArgumentException("Feet value must be numeric");
-            }
-            this.value = value;
-        }
-
-        public double getValue() {
-            return value;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-
-            // Same reference check
-            if (this == obj) {
-                return true;
-            }
-
-            // Null check
-            if (obj == null) {
-                return false;
-            }
-
-            // Type check
-            if (getClass() != obj.getClass()) {
-                return false;
-            }
-
-            Feet other = (Feet) obj;
-
-            // Floating-point comparison
-            return Double.compare(this.value, other.value) == 0;
-        }
+        return length1.equals(length2);
     }
 
-    // Inner class to represent Inches measurement
-    public static class Inches {
-        private final double value;
-
-        public Inches(double value) {
-            if (Double.isNaN(value)) {
-                throw new IllegalArgumentException("Inches value must be numeric");
-            }
-            this.value = value;
-        }
-
-        public double getValue() {
-            return value;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-
-            // Same reference check
-            if (this == obj) {
-                return true;
-            }
-
-            // Null check
-            if (obj == null) {
-                return false;
-            }
-
-            // Type check
-            if (getClass() != obj.getClass()) {
-                return false;
-            }
-
-            Inches other = (Inches) obj;
-
-            // Floating-point comparison
-            return Double.compare(this.value, other.value) == 0;
-        }
-    }
-
-    // Static method to demonstrate Feet equality check
+    // Demonstrate Feet equality
     public static void demonstrateFeetEquality() {
 
-        Feet feet1 = new Feet(1.0);
-        Feet feet2 = new Feet(1.0);
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
 
-        System.out.println("Input: 1.0 ft and 1.0 ft");
-        System.out.println("Output: Equal (" + feet1.equals(feet2) + ")");
+        System.out.println("Input: Quantity(1.0, FEET) and Quantity(1.0, FEET)");
+        System.out.println(
+                "Output: Equal (" +
+                        demonstrateLengthEquality(feet1, feet2) + ")");
     }
 
-    // Static method to demonstrate Inches equality check
+    // Demonstrate Inches equality
     public static void demonstrateInchesEquality() {
 
-        Inches inch1 = new Inches(1.0);
-        Inches inch2 = new Inches(1.0);
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
 
-        System.out.println("Input: 1.0 inch and 1.0 inch");
-        System.out.println("Output: Equal (" + inch1.equals(inch2) + ")");
+        System.out.println("Input: Quantity(1.0, INCHES) and Quantity(1.0, INCHES)");
+        System.out.println(
+                "Output: Equal (" +
+                        demonstrateLengthEquality(inches1, inches2) + ")");
+    }
+
+    // Demonstrate Feet and Inches comparison
+    public static void demonstrateFeetInchesComparison() {
+
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
+
+        System.out.println("Input: Quantity(1.0, FEET) and Quantity(12.0, INCHES)");
+        System.out.println(
+                "Output: Equal (" +
+                        demonstrateLengthEquality(feet, inches) + ")");
     }
 
     // Main method
@@ -116,5 +53,8 @@ public class QuantityMeasurementApp {
         System.out.println();
 
         demonstrateInchesEquality();
+        System.out.println();
+
+        demonstrateFeetInchesComparison();
     }
 }

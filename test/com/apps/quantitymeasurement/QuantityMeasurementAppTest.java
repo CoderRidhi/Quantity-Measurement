@@ -4,118 +4,111 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.apps.quantitymeasurement.QuantityMeasurementApp.Feet;
-import com.apps.quantitymeasurement.QuantityMeasurementApp.Inches;
-
 public class QuantityMeasurementAppTest {
 
-    // =========================
-    // FEET TEST CASES
-    // =========================
-
+    // Test Feet equality
     @Test
-    public void testFeetEquality_SameValue() {
+    public void testFeetEquality() {
 
-        Feet feet1 = new Feet(5.0);
-        Feet feet2 = new Feet(5.0);
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
 
         assertEquals(feet1, feet2);
     }
 
+    // Test Inches equality
     @Test
-    public void testFeetEquality_DifferentValue() {
+    public void testInchesEquality() {
 
-        Feet feet1 = new Feet(5.0);
-        Feet feet2 = new Feet(6.0);
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
+
+        assertEquals(inches1, inches2);
+    }
+
+    // Test Feet and Inches comparison
+    @Test
+    public void testFeetInchesComparison() {
+
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
+
+        assertEquals(feet, inches);
+    }
+
+    // Test Feet inequality
+    @Test
+    public void testFeetInequality() {
+
+        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length feet2 = new Length(2.0, Length.LengthUnit.FEET);
 
         assertNotEquals(feet1, feet2);
     }
 
+    // Test Inches inequality
     @Test
-    public void testFeetEquality_NullComparison() {
+    public void testInchesInequality() {
 
-        Feet feet = new Feet(5.0);
+        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length inches2 = new Length(2.0, Length.LengthUnit.INCHES);
 
-        assertNotEquals(null, feet);
+        assertNotEquals(inches1, inches2);
     }
 
+    // Test Cross Unit inequality
     @Test
-    public void testFeetEquality_DifferentClass() {
+    public void testCrossUnitInequality() {
 
-        Feet feet = new Feet(5.0);
-        Inches inches = new Inches(5.0);
+        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+        Length inches = new Length(10.0, Length.LengthUnit.INCHES);
 
         assertNotEquals(feet, inches);
     }
 
+    // Test Multiple Feet comparison
     @Test
-    public void testFeetEquality_SameReference() {
+    public void testMultipleFeetComparison() {
 
-        Feet feet = new Feet(5.0);
+        Length feet = new Length(2.0, Length.LengthUnit.FEET);
+        Length inches = new Length(24.0, Length.LengthUnit.INCHES);
 
-        assertEquals(feet, feet);
+        assertEquals(feet, inches);
     }
 
+    // Test same reference
     @Test
-    public void testFeetEquality_NonNumericInput() {
+    public void testSameReference() {
+
+        Length length = new Length(1.0, Length.LengthUnit.FEET);
+
+        assertEquals(length, length);
+    }
+
+    // Test null comparison
+    @Test
+    public void testNullComparison() {
+
+        Length length = new Length(1.0, Length.LengthUnit.FEET);
+
+        assertNotEquals(null, length);
+    }
+
+    // Test invalid numeric input
+    @Test
+    public void testInvalidNumericInput() {
 
         assertThrows(IllegalArgumentException.class, () -> {
-            new Feet(Double.NaN);
+            new Length(Double.NaN, Length.LengthUnit.FEET);
         });
     }
 
-    // =========================
-    // INCHES TEST CASES
-    // =========================
-
+    // Test null unit
     @Test
-    public void testInchesEquality_SameValue() {
-
-        Inches inch1 = new Inches(10.0);
-        Inches inch2 = new Inches(10.0);
-
-        assertEquals(inch1, inch2);
-    }
-
-    @Test
-    public void testInchesEquality_DifferentValue() {
-
-        Inches inch1 = new Inches(10.0);
-        Inches inch2 = new Inches(12.0);
-
-        assertNotEquals(inch1, inch2);
-    }
-
-    @Test
-    public void testInchesEquality_NullComparison() {
-
-        Inches inches = new Inches(10.0);
-
-        assertNotEquals(null, inches);
-    }
-
-    @Test
-    public void testInchesEquality_DifferentClass() {
-
-        Inches inches = new Inches(10.0);
-        Feet feet = new Feet(10.0);
-
-        assertNotEquals(inches, feet);
-    }
-
-    @Test
-    public void testInchesEquality_SameReference() {
-
-        Inches inches = new Inches(10.0);
-
-        assertEquals(inches, inches);
-    }
-
-    @Test
-    public void testInchesEquality_NonNumericInput() {
+    public void testNullUnit() {
 
         assertThrows(IllegalArgumentException.class, () -> {
-            new Inches(Double.NaN);
+            new Length(1.0, null);
         });
     }
 }
