@@ -1,8 +1,13 @@
 package com.apps.quantitymeasurement;
 
 /**
- * Length class represents a quantity measurement with value and unit.
- * This class follows the DRY principle by handling all units in one class.
+ * UC4 - Extended Unit Support
+ *
+ * This class supports:
+ * Feet
+ * Inches
+ * Yards
+ * Centimeters
  */
 
 public class Length {
@@ -12,13 +17,15 @@ public class Length {
     private LengthUnit unit;
 
     /**
-     * Enum for supported length units
+     * Enum to represent different length units
      * Base Unit = Inches
      */
     public enum LengthUnit {
 
         FEET(12.0),
-        INCHES(1.0);
+        INCHES(1.0),
+        YARDS(36.0),
+        CENTIMETERS(0.393701);
 
         private final double conversionFactor;
 
@@ -48,7 +55,12 @@ public class Length {
 
     // Convert to base unit (Inches)
     private double convertToBaseUnit() {
-        return this.value * this.unit.getConversionFactor();
+
+        double convertedValue =
+                this.value * this.unit.getConversionFactor();
+
+        // Round to 5 decimal places
+        return Math.round(convertedValue * 100000.0) / 100000.0;
     }
 
     // Compare two Length objects
@@ -58,49 +70,74 @@ public class Length {
             return false;
         }
 
-        return Double.compare(
-                this.convertToBaseUnit(),
-                thatLength.convertToBaseUnit()
-        ) == 0;
+        double difference = Math.abs(
+            this.convertToBaseUnit()
+            - thatLength.convertToBaseUnit()
+        );
+        return difference < 0.0001;
     }
 
-    // Override equals() method
+    // Override equals method
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(Object o) {
 
-        // Same reference check
-        if (this == obj) {
+        // Same reference
+        if (this == o) {
             return true;
         }
 
         // Null check
-        if (obj == null) {
+        if (o == null) {
             return false;
         }
 
         // Type check
-        if (getClass() != obj.getClass()) {
+        if (getClass() != o.getClass()) {
             return false;
         }
 
-        Length other = (Length) obj;
+        Length thatLength = (Length) o;
 
-        return this.compare(other);
+        return this.compare(thatLength);
     }
 
-    // Override hashCode()
+    // Override hashCode
     @Override
     public int hashCode() {
         return Double.hashCode(convertToBaseUnit());
     }
 
-    // Main method for standalone testing
+    // Main method
     public static void main(String[] args) {
 
-        Length length1 = new Length(1.0, LengthUnit.FEET);
-        Length length2 = new Length(12.0, LengthUnit.INCHES);
+        Length length1 =
+                new Length(1.0, LengthUnit.FEET);
+
+        Length length2 =
+                new Length(12.0, LengthUnit.INCHES);
 
         System.out.println(
-                "Are lengths equal? " + length1.equals(length2));
+                "Are lengths equal? "
+                        + length1.equals(length2));
+
+        Length length3 =
+                new Length(1.0, LengthUnit.YARDS);
+
+        Length length4 =
+                new Length(36.0, LengthUnit.INCHES);
+
+        System.out.println(
+                "Are lengths equal? "
+                        + length3.equals(length4));
+
+        Length length5 =
+                new Length(100.0, LengthUnit.CENTIMETERS);
+
+        Length length6 =
+                new Length(39.3701, LengthUnit.INCHES);
+
+        System.out.println(
+                "Are lengths equal? "
+                        + length5.equals(length6));
     }
 }

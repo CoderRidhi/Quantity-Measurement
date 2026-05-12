@@ -1,8 +1,9 @@
 package com.apps.quantitymeasurement;
 
+
 public class QuantityMeasurementApp {
 
-    // Generic method to demonstrate Length equality check
+    // Generic equality method
     public static boolean demonstrateLengthEquality(
             Length length1,
             Length length2) {
@@ -10,51 +11,67 @@ public class QuantityMeasurementApp {
         return length1.equals(length2);
     }
 
-    // Demonstrate Feet equality
-    public static void demonstrateFeetEquality() {
+    // Generic comparison method
+    public static boolean demonstrateLengthComparison(
+            double value1,
+            Length.LengthUnit unit1,
+            double value2,
+            Length.LengthUnit unit2) {
 
-        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
-        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
+        Length length1 = new Length(value1, unit1);
 
-        System.out.println("Input: Quantity(1.0, FEET) and Quantity(1.0, FEET)");
+        Length length2 = new Length(value2, unit2);
+
+        boolean result =
+                demonstrateLengthEquality(length1, length2);
+
         System.out.println(
-                "Output: Equal (" +
-                        demonstrateLengthEquality(feet1, feet2) + ")");
-    }
+                "Comparing "
+                        + value1 + " " + unit1
+                        + " and "
+                        + value2 + " " + unit2
+                        + " : "
+                        + result);
 
-    // Demonstrate Inches equality
-    public static void demonstrateInchesEquality() {
-
-        Length inches1 = new Length(1.0, Length.LengthUnit.INCHES);
-        Length inches2 = new Length(1.0, Length.LengthUnit.INCHES);
-
-        System.out.println("Input: Quantity(1.0, INCHES) and Quantity(1.0, INCHES)");
-        System.out.println(
-                "Output: Equal (" +
-                        demonstrateLengthEquality(inches1, inches2) + ")");
-    }
-
-    // Demonstrate Feet and Inches comparison
-    public static void demonstrateFeetInchesComparison() {
-
-        Length feet = new Length(1.0, Length.LengthUnit.FEET);
-        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
-
-        System.out.println("Input: Quantity(1.0, FEET) and Quantity(12.0, INCHES)");
-        System.out.println(
-                "Output: Equal (" +
-                        demonstrateLengthEquality(feet, inches) + ")");
+        return result;
     }
 
     // Main method
     public static void main(String[] args) {
 
-        demonstrateFeetEquality();
-        System.out.println();
+        // Feet and Inches comparison
+        demonstrateLengthComparison(
+                1.0,
+                Length.LengthUnit.FEET,
+                12.0,
+                Length.LengthUnit.INCHES);
 
-        demonstrateInchesEquality();
-        System.out.println();
+        // Yards and Inches comparison
+        demonstrateLengthComparison(
+                1.0,
+                Length.LengthUnit.YARDS,
+                36.0,
+                Length.LengthUnit.INCHES);
 
-        demonstrateFeetInchesComparison();
+        // Centimeters and Inches comparison
+        demonstrateLengthComparison(
+                100.0,
+                Length.LengthUnit.CENTIMETERS,
+                39.3701,
+                Length.LengthUnit.INCHES);
+
+        // Feet and Yards comparison
+        demonstrateLengthComparison(
+                3.0,
+                Length.LengthUnit.FEET,
+                1.0,
+                Length.LengthUnit.YARDS);
+
+        // Centimeters and Feet comparison
+        demonstrateLengthComparison(
+                30.48,
+                Length.LengthUnit.CENTIMETERS,
+                1.0,
+                Length.LengthUnit.FEET);
     }
 }
