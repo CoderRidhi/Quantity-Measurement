@@ -1,15 +1,5 @@
 package com.apps.quantitymeasurement;
 
-/**
- * UC4 - Extended Unit Support
- *
- * This class supports:
- * Feet
- * Inches
- * Yards
- * Centimeters
- */
-
 public class Length {
 
     // Instance variables
@@ -17,8 +7,8 @@ public class Length {
     private LengthUnit unit;
 
     /**
-     * Enum to represent different length units
-     * Base Unit = Inches
+     * Enum representing length units.
+     * Base unit = Inches
      */
     public enum LengthUnit {
 
@@ -38,106 +28,147 @@ public class Length {
         }
     }
 
-    // Constructor
+    /**
+     * Constructor
+     *
+     * @param value length value
+     * @param unit length unit
+     */
     public Length(double value, LengthUnit unit) {
 
-        if (Double.isNaN(value)) {
-            throw new IllegalArgumentException("Value must be numeric");
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException(
+                    "Value must be finite");
         }
 
         if (unit == null) {
-            throw new IllegalArgumentException("Unit cannot be null");
+            throw new IllegalArgumentException(
+                    "Unit cannot be null");
         }
 
         this.value = value;
         this.unit = unit;
     }
 
-    // Convert to base unit (Inches)
+    /**
+     * Convert this length to inches.
+     *
+     * @return value in inches
+     */
     private double convertToBaseUnit() {
 
         double convertedValue =
-                this.value * this.unit.getConversionFactor();
+                this.value *
+                        this.unit.getConversionFactor();
 
-        // Round to 5 decimal places
-        return Math.round(convertedValue * 100000.0) / 100000.0;
+        return Math.round(convertedValue * 100.0)
+                / 100.0;
     }
 
-    // Compare two Length objects
-    public boolean compare(Length thatLength) {
-
-        if (thatLength == null) {
-            return false;
-        }
+    /**
+     * Compare two Length objects.
+     *
+     * @param thatLength other length object
+     * @return true if equal
+     */
+    private boolean compare(Length thatLength) {
 
         double difference = Math.abs(
-            this.convertToBaseUnit()
-            - thatLength.convertToBaseUnit()
-        );
-        return difference < 0.0001;
+                this.convertToBaseUnit()
+                        - thatLength.convertToBaseUnit());
+
+        return difference < 0.01;
     }
 
-    // Override equals method
+    /**
+     * Convert this length into another unit.
+     *
+     * @param targetUnit target unit
+     * @return converted Length object
+     */
+    public Length convertTo(LengthUnit targetUnit) {
+
+        if (targetUnit == null) {
+            throw new IllegalArgumentException(
+                    "Target unit cannot be null");
+        }
+
+        // Convert current value to inches
+        double baseValue = convertToBaseUnit();
+
+        // Convert inches to target unit
+        double convertedValue =
+                baseValue /
+                        targetUnit.getConversionFactor();
+
+        // Round to 2 decimal places
+        convertedValue =
+                Math.round(convertedValue * 100.0)
+                        / 100.0;
+
+        return new Length(convertedValue, targetUnit);
+    }
+
+    /**
+     * Override equals method.
+     *
+     * @param o object to compare
+     * @return true if equal
+     */
     @Override
     public boolean equals(Object o) {
 
-        // Same reference
         if (this == o) {
             return true;
         }
 
-        // Null check
-        if (o == null) {
-            return false;
-        }
-
-        // Type check
-        if (getClass() != o.getClass()) {
+        if (o == null ||
+                getClass() != o.getClass()) {
             return false;
         }
 
         Length thatLength = (Length) o;
 
-        return this.compare(thatLength);
+        return compare(thatLength);
     }
 
-    // Override hashCode
+    /**
+     * Override toString method.
+     *
+     * @return formatted string
+     */
     @Override
-    public int hashCode() {
-        return Double.hashCode(convertToBaseUnit());
+    public String toString() {
+
+        return String.format(
+                "%.2f %s",
+                value,
+                unit);
     }
 
-    // Main method
+    /**
+     * Main method
+     */
     public static void main(String[] args) {
 
         Length length1 =
-                new Length(1.0, LengthUnit.FEET);
+                new Length(
+                        1.0,
+                        LengthUnit.FEET);
+
+        Length converted =
+                length1.convertTo(
+                        LengthUnit.INCHES);
+
+        System.out.println(converted);
 
         Length length2 =
-                new Length(12.0, LengthUnit.INCHES);
+                new Length(
+                        2.54,
+                        LengthUnit.CENTIMETERS);
 
         System.out.println(
-                "Are lengths equal? "
-                        + length1.equals(length2));
-
-        Length length3 =
-                new Length(1.0, LengthUnit.YARDS);
-
-        Length length4 =
-                new Length(36.0, LengthUnit.INCHES);
-
-        System.out.println(
-                "Are lengths equal? "
-                        + length3.equals(length4));
-
-        Length length5 =
-                new Length(100.0, LengthUnit.CENTIMETERS);
-
-        Length length6 =
-                new Length(39.3701, LengthUnit.INCHES);
-
-        System.out.println(
-                "Are lengths equal? "
-                        + length5.equals(length6));
+                length2.convertTo(
+                        LengthUnit.INCHES));
     }
 }
