@@ -3,38 +3,17 @@ package com.apps.quantitymeasurement;
 public class QuantityMeasurementApp {
 
     /**
-     * Demonstrate equality.
-     *
-     * @param length1 first length
-     * @param length2 second length
-     * @return true if equal
+     * Demonstrate equality
      */
     public static boolean demonstrateLengthEquality(
             Length length1,
             Length length2) {
 
-        if (length1.equals(length2)) {
-
-            System.out.println(
-                    "The two length measurements are equal.");
-
-            return true;
-        }
-
-        System.out.println(
-                "The two length measurements are not equal.");
-
-        return false;
+        return length1.equals(length2);
     }
 
     /**
-     * Demonstrate comparison.
-     *
-     * @param value1 first value
-     * @param unit1 first unit
-     * @param value2 second value
-     * @param unit2 second unit
-     * @return true if equal
+     * Demonstrate comparison
      */
     public static boolean demonstrateLengthComparison(
             double value1,
@@ -54,14 +33,7 @@ public class QuantityMeasurementApp {
     }
 
     /**
-     * Demonstrate conversion.
-     *
-     * Method Overloading Version 1
-     *
-     * @param value value to convert
-     * @param fromUnit source unit
-     * @param toUnit target unit
-     * @return converted Length
+     * Conversion method
      */
     public static Length demonstrateLengthConversion(
             double value,
@@ -75,13 +47,7 @@ public class QuantityMeasurementApp {
     }
 
     /**
-     * Demonstrate conversion.
-     *
-     * Method Overloading Version 2
-     *
-     * @param length existing length object
-     * @param toUnit target unit
-     * @return converted Length
+     * Overloaded conversion method
      */
     public static Length demonstrateLengthConversion(
             Length length,
@@ -91,46 +57,63 @@ public class QuantityMeasurementApp {
     }
 
     /**
+     * Addition method
+     */
+    public static Length demonstrateAddition(
+            Length length1,
+            Length length2) {
+
+        return length1.add(length2);
+    }
+
+    /**
+     * Overloaded addition method
+     */
+    public static Length demonstrateAddition(
+            double value1,
+            Length.LengthUnit unit1,
+            double value2,
+            Length.LengthUnit unit2) {
+
+        Length length1 =
+                new Length(value1, unit1);
+
+        Length length2 =
+                new Length(value2, unit2);
+
+        return length1.add(length2);
+    }
+
+    /**
      * Main method
      */
     public static void main(String[] args) {
 
-        // Equality
-        demonstrateLengthComparison(
-                1.0,
-                Length.LengthUnit.FEET,
-                12.0,
-                Length.LengthUnit.INCHES);
+        Length result1 =
+                demonstrateAddition(
+                        1.0,
+                        Length.LengthUnit.FEET,
+                        12.0,
+                        Length.LengthUnit.INCHES);
 
-        // Yard conversion
-        Length yard =
-                demonstrateLengthConversion(
-                        2.0,
+        System.out.println(result1);
+
+        Length result2 =
+                demonstrateAddition(
+                        1.0,
                         Length.LengthUnit.YARDS,
-                        Length.LengthUnit.INCHES);
-
-        System.out.println(yard);
-
-        // CM conversion
-        Length cm =
-                demonstrateLengthConversion(
-                        2.54,
-                        Length.LengthUnit.CENTIMETERS,
-                        Length.LengthUnit.INCHES);
-
-        System.out.println(cm);
-
-        // Overloaded method
-        Length length =
-                new Length(
                         3.0,
                         Length.LengthUnit.FEET);
 
-        Length converted =
-                demonstrateLengthConversion(
-                        length,
-                        Length.LengthUnit.INCHES);
+        System.out.println(result2);
 
-        System.out.println(converted);
+        Length result3 =
+                demonstrateAddition(
+                        5.0,
+                        Length.LengthUnit.FEET,
+                        -2.0,
+                        Length.LengthUnit.FEET);
+
+        System.out.println(result3);
     }
 }

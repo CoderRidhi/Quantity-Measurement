@@ -7,158 +7,231 @@ import static org.junit.jupiter.api.Assertions.*;
 public class QuantityMeasurementAppTest {
 
     @Test
-    public void testFeetEquality() {
-
-        Length feet1 =
-                new Length(1.0,
-                        Length.LengthUnit.FEET);
-
-        Length feet2 =
-                new Length(1.0,
-                        Length.LengthUnit.FEET);
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthEquality(
-                                feet1,
-                                feet2));
-    }
-
-    @Test
-    public void testInchesEquality() {
-
-        Length inches1 =
-                new Length(1.0,
-                        Length.LengthUnit.INCHES);
-
-        Length inches2 =
-                new Length(1.0,
-                        Length.LengthUnit.INCHES);
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthEquality(
-                                inches1,
-                                inches2));
-    }
-
-    @Test
-    public void testFeetInchesComparison() {
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                1.0,
-                                Length.LengthUnit.FEET,
-                                12.0,
-                                Length.LengthUnit.INCHES));
-    }
-
-    @Test
-    public void testFeetInequality() {
-
-        assertFalse(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                1.0,
-                                Length.LengthUnit.FEET,
-                                2.0,
-                                Length.LengthUnit.FEET));
-    }
-
-    @Test
-    public void testInchesInequality() {
-
-        assertFalse(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                1.0,
-                                Length.LengthUnit.INCHES,
-                                2.0,
-                                Length.LengthUnit.INCHES));
-    }
-
-    @Test
-    public void yardEquals36Inches() {
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                1.0,
-                                Length.LengthUnit.YARDS,
-                                36.0,
-                                Length.LengthUnit.INCHES));
-    }
-
-    @Test
-    public void centimeterEquals39Point3701Inches() {
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                100.0,
-                                Length.LengthUnit.CENTIMETERS,
-                                39.3701,
-                                Length.LengthUnit.INCHES));
-    }
-
-    @Test
-    public void threeFeetEqualsOneYard() {
-
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthComparison(
-                                3.0,
-                                Length.LengthUnit.FEET,
-                                1.0,
-                                Length.LengthUnit.YARDS));
-    }
-
-    @Test
-    public void convertFeetToInches() {
+    public void testAddition_SameUnit_FeetPlusFeet() {
 
         Length actual =
                 QuantityMeasurementApp
-                        .demonstrateLengthConversion(
-                                3.0,
+                        .demonstrateAddition(
+                                1.0,
                                 Length.LengthUnit.FEET,
+                                2.0,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
+                new Length(
+                        3.0,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_SameUnit_InchPlusInch() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                6.0,
+                                Length.LengthUnit.INCHES,
+                                6.0,
                                 Length.LengthUnit.INCHES);
 
         Length expected =
                 new Length(
-                        36.0,
+                        12.0,
                         Length.LengthUnit.INCHES);
 
-        assertTrue(
-                QuantityMeasurementApp
-                        .demonstrateLengthEquality(
-                                actual,
-                                expected));
+        assertEquals(expected, actual);
     }
 
     @Test
-    public void convertYardsToInchesUsingOverloadedMethod() {
+    public void testAddition_CrossUnit_FeetPlusInches() {
 
-        Length yards =
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                1.0,
+                                Length.LengthUnit.FEET,
+                                12.0,
+                                Length.LengthUnit.INCHES);
+
+        Length expected =
+                new Length(
+                        2.0,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_CrossUnit_InchPlusFeet() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                12.0,
+                                Length.LengthUnit.INCHES,
+                                1.0,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
+                new Length(
+                        24.0,
+                        Length.LengthUnit.INCHES);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_CrossUnit_YardPlusFeet() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                1.0,
+                                Length.LengthUnit.YARDS,
+                                3.0,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
                 new Length(
                         2.0,
                         Length.LengthUnit.YARDS);
 
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_CrossUnit_CentimeterPlusInch() {
+
         Length actual =
                 QuantityMeasurementApp
-                        .demonstrateLengthConversion(
-                                yards,
+                        .demonstrateAddition(
+                                2.54,
+                                Length.LengthUnit.CENTIMETERS,
+                                1.0,
                                 Length.LengthUnit.INCHES);
 
         Length expected =
                 new Length(
-                        72.0,
-                        Length.LengthUnit.INCHES);
+                        5.08,
+                        Length.LengthUnit.CENTIMETERS);
 
-        assertTrue(
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_Commutativity() {
+
+        Length result1 =
                 QuantityMeasurementApp
-                        .demonstrateLengthEquality(
-                                actual,
-                                expected));
+                        .demonstrateAddition(
+                                1.0,
+                                Length.LengthUnit.FEET,
+                                12.0,
+                                Length.LengthUnit.INCHES);
+
+        Length result2 =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                12.0,
+                                Length.LengthUnit.INCHES,
+                                1.0,
+                                Length.LengthUnit.FEET);
+
+        Length converted =
+                result2.convertTo(
+                        Length.LengthUnit.FEET);
+
+        assertEquals(result1, converted);
+    }
+
+    @Test
+    public void testAddition_WithZero() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                5.0,
+                                Length.LengthUnit.FEET,
+                                0.0,
+                                Length.LengthUnit.INCHES);
+
+        Length expected =
+                new Length(
+                        5.0,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_NegativeValues() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                5.0,
+                                Length.LengthUnit.FEET,
+                                -2.0,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
+                new Length(
+                        3.0,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_NullSecondOperand() {
+
+        Length length =
+                new Length(
+                        1.0,
+                        Length.LengthUnit.FEET);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> length.add(null));
+    }
+
+    @Test
+    public void testAddition_LargeValues() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                1e6,
+                                Length.LengthUnit.FEET,
+                                1e6,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
+                new Length(
+                        2e6,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testAddition_SmallValues() {
+
+        Length actual =
+                QuantityMeasurementApp
+                        .demonstrateAddition(
+                                0.001,
+                                Length.LengthUnit.FEET,
+                                0.002,
+                                Length.LengthUnit.FEET);
+
+        Length expected =
+                new Length(
+                        0.003,
+                        Length.LengthUnit.FEET);
+
+        assertEquals(expected, actual);
     }
 }

@@ -2,20 +2,17 @@ package com.apps.quantitymeasurement;
 
 public class Length {
 
-    // Instance variables
-    private double value;
-    private LengthUnit unit;
+    private static final double EPSILON = 0.0001;
 
-    /**
-     * Enum representing length units.
-     * Base unit = Inches
-     */
+    private final double value;
+    private final LengthUnit unit;
+
     public enum LengthUnit {
 
-        FEET(12.0),
-        INCHES(1.0),
-        YARDS(36.0),
-        CENTIMETERS(0.393701);
+        FEET(1.0),
+        INCHES(1.0 / 12.0),
+        YARDS(3.0),
+        CENTIMETERS(0.0328084);
 
         private final double conversionFactor;
 
@@ -23,22 +20,20 @@ public class Length {
             this.conversionFactor = conversionFactor;
         }
 
-        public double getConversionFactor() {
-            return conversionFactor;
+        public double toBaseUnit(double value) {
+            return value * conversionFactor;
+        }
+
+        public double fromBaseUnit(double baseValue) {
+            return baseValue / conversionFactor;
         }
     }
 
-    /**
-     * Constructor
-     *
-     * @param value length value
-     * @param unit length unit
-     */
     public Length(double value, LengthUnit unit) {
 
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException(
-                    "Value must be finite");
+                    "Length value must be finite");
         }
 
         if (unit == null) {
@@ -50,42 +45,15 @@ public class Length {
         this.unit = unit;
     }
 
-    /**
-     * Convert this length to inches.
-     *
-     * @return value in inches
-     */
-    private double convertToBaseUnit() {
-
-        double convertedValue =
-                this.value *
-                        this.unit.getConversionFactor();
-
-        return Math.round(convertedValue * 100.0)
-                / 100.0;
+    
+    public double getValue() {
+        return value;
     }
 
-    /**
-     * Compare two Length objects.
-     *
-     * @param thatLength other length object
-     * @return true if equal
-     */
-    private boolean compare(Length thatLength) {
-
-        double difference = Math.abs(
-                this.convertToBaseUnit()
-                        - thatLength.convertToBaseUnit());
-
-        return difference < 0.01;
+    public LengthUnit getUnit() {
+        return unit;
     }
 
-    /**
-     * Convert this length into another unit.
-     *
-     * @param targetUnit target unit
-     * @return converted Length object
-     */
     public Length convertTo(LengthUnit targetUnit) {
 
         if (targetUnit == null) {
@@ -93,82 +61,106 @@ public class Length {
                     "Target unit cannot be null");
         }
 
-        // Convert current value to inches
-        double baseValue = convertToBaseUnit();
+        double baseValue =
+                unit.toBaseUnit(value);
 
-        // Convert inches to target unit
         double convertedValue =
-                baseValue /
-                        targetUnit.getConversionFactor();
+                targetUnit.fromBaseUnit(baseValue);
 
-        // Round to 2 decimal places
-        convertedValue =
-                Math.round(convertedValue * 100.0)
-                        / 100.0;
-
-        return new Length(convertedValue, targetUnit);
+        return new Length(
+                convertedValue,
+                targetUnit);
     }
 
-    /**
-     * Override equals method.
-     *
-     * @param o object to compare
-     * @return true if equal
-     */
-    @Override
-    public boolean equals(Object o) {
+    
+    public Length add(Length other) {
 
-        if (this == o) {
+        if (other == null) {
+            throw new IllegalArgumentException(
+                    "Other length cannot be null");
+        }
+
+        double thisBase =
+                this.unit.toBaseUnit(this.value);
+
+        double otherBase =
+                other.unit.toBaseUnit(other.value);
+
+        double sumBase =
+                thisBase + otherBase;
+
+        double resultValue =
+                this.unit.fromBaseUnit(sumBase);
+
+        return new Length(
+                resultValue,
+                this.unit);
+    }
+
+    
+    public Length add(
+            Length other,
+            LengthUnit targetUnit) {
+
+        if (other == null) {
+            throw new IllegalArgumentException(
+                    "Other length cannot be null");
+        }
+
+        if (targetUnit == null) {
+            throw new IllegalArgumentException(
+                    "Target unit cannot be null");
+        }
+
+        double thisBase =
+                this.unit.toBaseUnit(this.value);
+
+        double otherBase =
+                other.unit.toBaseUnit(other.value);
+
+        double sumBase =
+                thisBase + otherBase;
+
+        double resultValue =
+                targetUnit.fromBaseUnit(sumBase);
+
+        return new Length(
+                resultValue,
+                targetUnit);
+    }
+
+    
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
             return true;
         }
 
-        if (o == null ||
-                getClass() != o.getClass()) {
+        if (obj == null ||
+                getClass() != obj.getClass()) {
             return false;
         }
 
-        Length thatLength = (Length) o;
+        Length other = (Length) obj;
 
-        return compare(thatLength);
+        double thisBase =
+                this.unit.toBaseUnit(this.value);
+
+        double otherBase =
+                other.unit.toBaseUnit(other.value);
+
+        return Math.abs(
+                thisBase - otherBase) < EPSILON;
     }
 
-    /**
-     * Override toString method.
-     *
-     * @return formatted string
-     */
     @Override
     public String toString() {
 
-        return String.format(
-                "%.2f %s",
-                value,
-                unit);
-    }
-
-    /**
-     * Main method
-     */
-    public static void main(String[] args) {
-
-        Length length1 =
-                new Length(
-                        1.0,
-                        LengthUnit.FEET);
-
-        Length converted =
-                length1.convertTo(
-                        LengthUnit.INCHES);
-
-        System.out.println(converted);
-
-        Length length2 =
-                new Length(
-                        2.54,
-                        LengthUnit.CENTIMETERS);
-
-        System.out.println(
-                length2.convertTo(
-                        LengthUnit.INCHES));
+        return "Quantity(" +
+                value +
+                ", " +
+                unit +
+                ")";
     }
 }
