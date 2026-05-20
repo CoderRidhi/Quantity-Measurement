@@ -4,57 +4,94 @@ public class QuantityMeasurementApp {
 
     public static void main(String[] args) {
 
-        // Conversion
-        Length feet =
+        // =========================
+        // LENGTH FUNCTIONALITY
+        // =========================
+
+        System.out.println("===== LENGTH OPERATIONS =====");
+
+        Length oneFoot =
                 new Length(
                         1.0,
                         LengthUnit.FEET);
 
-        System.out.println(
-                feet.convertTo(
-                        LengthUnit.INCHES));
-
-        // Equality
-        Length inches =
+        Length twelveInches =
                 new Length(
                         12.0,
                         LengthUnit.INCHES);
 
+        // Equality
         System.out.println(
-                feet.equals(inches));
+                "1 Foot equals 12 Inches: "
+                        + oneFoot.equals(twelveInches));
 
-        // Addition
-        Length result =
-                feet.add(
-                        inches,
-                        LengthUnit.FEET);
+        // Conversion
+        Length convertedLength =
+                oneFoot.convertTo(
+                        LengthUnit.INCHES);
 
-        System.out.println(result);
+        System.out.println(
+                "1 Foot in Inches: "
+                        + convertedLength);
 
-        // Yard addition
-        Length yards =
-                new Length(
-                        1.0,
+
+        // Addition (explicit target unit)
+        Length addedLengthInYards =
+                oneFoot.add(
+                        twelveInches,
                         LengthUnit.YARDS);
 
-        Length threeFeet =
-                new Length(
-                        3.0,
-                        LengthUnit.FEET);
+        System.out.println(
+                "1 Foot + 12 Inches in Yards: "
+                        + addedLengthInYards);
+
+
+        // =========================
+        // WEIGHT FUNCTIONALITY
+        // =========================
+
+        System.out.println("\n===== WEIGHT OPERATIONS =====");
+
+        QuantityWeight oneKilogram =
+                new QuantityWeight(
+                        1.0,
+                        WeightUnit.KILOGRAM);
+
+        QuantityWeight thousandGram =
+                new QuantityWeight(
+                        1000.0,
+                        WeightUnit.GRAM);
+
+        // Equality
+        System.out.println(
+                "1 Kilogram equals 1000 Gram: "
+                        + oneKilogram.equals(thousandGram));
+
+        // Conversion
+        QuantityWeight convertedWeight =
+                oneKilogram.convertTo(
+                        WeightUnit.POUND);
 
         System.out.println(
-                yards.add(
-                        threeFeet,
-                        LengthUnit.YARDS));
+                "1 Kilogram in Pounds: "
+                        + convertedWeight);
 
-        // Centimeter conversion
-        Length cm =
-                new Length(
-                        2.54,
-                        LengthUnit.CENTIMETERS);
+        // Addition (implicit target unit)
+        QuantityWeight addedWeight =
+                oneKilogram.add(thousandGram);
 
         System.out.println(
-                cm.convertTo(
-                        LengthUnit.INCHES));
+                "1 Kilogram + 1000 Gram: "
+                        + addedWeight);
+
+        // Addition (explicit target unit)
+        QuantityWeight addedWeightInPounds =
+                oneKilogram.add(
+                        thousandGram,
+                        WeightUnit.POUND);
+
+        System.out.println(
+                "1 Kilogram + 1000 Gram in Pounds: "
+                        + addedWeightInPounds);
     }
 }
