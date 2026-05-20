@@ -33,7 +33,7 @@ public class Length {
 
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException(
-                    "Length value must be finite");
+                    "Value must be finite");
         }
 
         if (unit == null) {
@@ -45,7 +45,6 @@ public class Length {
         this.unit = unit;
     }
 
-    
     public double getValue() {
         return value;
     }
@@ -72,32 +71,12 @@ public class Length {
                 targetUnit);
     }
 
-    
+
     public Length add(Length other) {
 
-        if (other == null) {
-            throw new IllegalArgumentException(
-                    "Other length cannot be null");
-        }
-
-        double thisBase =
-                this.unit.toBaseUnit(this.value);
-
-        double otherBase =
-                other.unit.toBaseUnit(other.value);
-
-        double sumBase =
-                thisBase + otherBase;
-
-        double resultValue =
-                this.unit.fromBaseUnit(sumBase);
-
-        return new Length(
-                resultValue,
-                this.unit);
+        return add(other, this.unit);
     }
 
-    
     public Length add(
             Length other,
             LengthUnit targetUnit) {
@@ -111,6 +90,16 @@ public class Length {
             throw new IllegalArgumentException(
                     "Target unit cannot be null");
         }
+
+        return performAddition(
+                other,
+                targetUnit);
+    }
+
+  
+    private Length performAddition(
+            Length other,
+            LengthUnit targetUnit) {
 
         double thisBase =
                 this.unit.toBaseUnit(this.value);
@@ -129,7 +118,6 @@ public class Length {
                 targetUnit);
     }
 
-    
     @Override
     public boolean equals(Object obj) {
 
