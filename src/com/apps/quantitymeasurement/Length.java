@@ -1,33 +1,13 @@
 package com.apps.quantitymeasurement;
 
+import java.util.Objects;
+
 public class Length {
 
     private static final double EPSILON = 0.0001;
 
     private final double value;
     private final LengthUnit unit;
-
-    public enum LengthUnit {
-
-        FEET(1.0),
-        INCHES(1.0 / 12.0),
-        YARDS(3.0),
-        CENTIMETERS(0.0328084);
-
-        private final double conversionFactor;
-
-        LengthUnit(double conversionFactor) {
-            this.conversionFactor = conversionFactor;
-        }
-
-        public double toBaseUnit(double value) {
-            return value * conversionFactor;
-        }
-
-        public double fromBaseUnit(double baseValue) {
-            return baseValue / conversionFactor;
-        }
-    }
 
     public Length(double value, LengthUnit unit) {
 
@@ -53,6 +33,7 @@ public class Length {
         return unit;
     }
 
+    // Convert to another unit
     public Length convertTo(LengthUnit targetUnit) {
 
         if (targetUnit == null) {
@@ -61,22 +42,17 @@ public class Length {
         }
 
         double baseValue =
-                unit.toBaseUnit(value);
+                unit.convertToBaseUnit(value);
 
         double convertedValue =
-                targetUnit.fromBaseUnit(baseValue);
+                targetUnit.convertFromBaseUnit(baseValue);
 
         return new Length(
-                convertedValue,
+                round(convertedValue),
                 targetUnit);
     }
 
-
-    public Length add(Length other) {
-
-        return add(other, this.unit);
-    }
-
+    // Addition with explicit target unit
     public Length add(
             Length other,
             LengthUnit targetUnit) {
@@ -91,30 +67,22 @@ public class Length {
                     "Target unit cannot be null");
         }
 
-        return performAddition(
-                other,
-                targetUnit);
-    }
-
-  
-    private Length performAddition(
-            Length other,
-            LengthUnit targetUnit) {
-
         double thisBase =
-                this.unit.toBaseUnit(this.value);
+                unit.convertToBaseUnit(value);
 
         double otherBase =
-                other.unit.toBaseUnit(other.value);
+                other.unit.convertToBaseUnit(
+                        other.value);
 
         double sumBase =
                 thisBase + otherBase;
 
-        double resultValue =
-                targetUnit.fromBaseUnit(sumBase);
+        double result =
+                targetUnit.convertFromBaseUnit(
+                        sumBase);
 
         return new Length(
-                resultValue,
+                round(result),
                 targetUnit);
     }
 
@@ -133,22 +101,36 @@ public class Length {
         Length other = (Length) obj;
 
         double thisBase =
-                this.unit.toBaseUnit(this.value);
+                unit.convertToBaseUnit(value);
 
         double otherBase =
-                other.unit.toBaseUnit(other.value);
+                other.unit.convertToBaseUnit(
+                        other.value);
 
         return Math.abs(
                 thisBase - otherBase) < EPSILON;
     }
 
     @Override
+    public int hashCode() {
+
+        return Objects.hash(
+                round(unit.convertToBaseUnit(value)));
+    }
+
+    @Override
     public String toString() {
 
-        return "Quantity(" +
-                value +
-                ", " +
-                unit +
-                ")";
+        return "Quantity("
+                + value
+                + ", "
+                + unit
+                + ")";
+    }
+
+    private double round(double value) {
+
+        return Math.round(value * 100.0)
+                / 100.0;
     }
 }
