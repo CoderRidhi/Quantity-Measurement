@@ -143,22 +143,73 @@ public class QuantityMeasurementApp {
                 "1 KG + 1000 GRAM : "
                         + addedWeight);
 
+        System.out.println("\n==============================");
+        System.out.println("VOLUME OPERATIONS");
+        System.out.println("==============================");
+
+        Quantity<VolumeUnit> volume1 =
+                new Quantity<>(
+                        1.0,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> volume2 =
+                new Quantity<>(
+                        1000.0,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> volume3 =
+                new Quantity<>(
+                        1.0,
+                        VolumeUnit.GALLON);
+
+        System.out.println(
+                "1 Litre == 1000 Millilitres : "
+                        + volume1.equals(volume2));
+
+        System.out.println(
+                "1 Gallon in Litres : "
+                        + volume3.convertTo(
+                                VolumeUnit.LITRE));
+
+        System.out.println(
+                "1 Litre + 1000 Millilitres : "
+                        + volume1.add(volume2));
+
+        System.out.println(
+                "1 Litre + 1 Gallon in Millilitres : "
+                        + volume1.add(
+                                volume3,
+                                VolumeUnit.MILLILITRE));
+
         // =========================
         // CROSS CATEGORY CHECK
         // =========================
 
         Quantity<LengthUnit> oneFoot =
-                new Quantity<>(
-                        1.0,
-                        LengthUnit.FEET);
+        new Quantity<>(
+                1.0,
+                LengthUnit.FEET);
 
         Quantity<WeightUnit> oneKg =
                 new Quantity<>(
                         1.0,
                         WeightUnit.KILOGRAM);
 
+        Quantity<VolumeUnit> oneLitre =
+                new Quantity<>(
+                        1.0,
+                        VolumeUnit.LITRE);
+
         System.out.println(
-                "\nCross Category Comparison : "
+                "\nLength vs Weight : "
                         + oneFoot.equals(oneKg));
+
+        System.out.println(
+                "Length vs Volume : "
+                        + oneFoot.equals(oneLitre));
+
+        System.out.println(
+                "Weight vs Volume : "
+                        + oneKg.equals(oneLitre));
     }
 }
