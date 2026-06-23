@@ -2,6 +2,39 @@ package com.apps.quantitymeasurement;
 
 public class QuantityMeasurementApp {
 
+        // =========================
+// GENERIC SUBTRACTION
+// =========================
+
+public static <U extends IMeasurable>
+Quantity<U> demonstrateSubtraction(
+        Quantity<U> q1,
+        Quantity<U> q2) {
+
+    return q1.subtract(q2);
+}
+
+public static <U extends IMeasurable>
+Quantity<U> demonstrateSubtraction(
+        Quantity<U> q1,
+        Quantity<U> q2,
+        U targetUnit) {
+
+    return q1.subtract(q2, targetUnit);
+}
+
+// =========================
+// GENERIC DIVISION
+// =========================
+
+public static <U extends IMeasurable>
+double demonstrateDivision(
+        Quantity<U> q1,
+        Quantity<U> q2) {
+
+    return q1.divide(q2);
+}
+
     // =========================
     // GENERIC EQUALITY
     // =========================
