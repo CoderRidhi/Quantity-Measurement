@@ -1,36 +1,28 @@
-//enumerations, type safety, implemented extensibility for calculating weight, composition - Added QuantityWeight + WeightUnit, open closed principle
-// WeightUnit.java
 package com.apps.quantitymeasurement;
 
-public enum WeightUnit implements IMeasurable {
+public enum WeightUnit
+        implements IMeasurable {
 
-    GRAM(1.0),
-    KILOGRAM(1000.0),
-    POUND(453.592);
+    GRAM(1),
+    KILOGRAM(1000);
 
-    private final double conversionFactor;
+    private final double factor;
 
-    WeightUnit(double conversionFactor) {
-        this.conversionFactor = conversionFactor;
+    WeightUnit(double factor) {
+        this.factor = factor;
     }
 
     @Override
-    public double getConversionFactor() {
-        return conversionFactor;
+    public double convertToBaseUnit(
+            double value) {
+
+        return value * factor;
     }
 
     @Override
-    public double convertToBaseUnit(double value) {
-        return value * conversionFactor;
-    }
+    public double convertFromBaseUnit(
+            double value) {
 
-    @Override
-    public double convertFromBaseUnit(double baseValue) {
-        return baseValue / conversionFactor;
-    }
-
-    @Override
-    public String getUnitName() {
-        return this.name();
+        return value / factor;
     }
 }

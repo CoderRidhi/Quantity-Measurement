@@ -1,35 +1,29 @@
 package com.apps.quantitymeasurement;
 
-public enum LengthUnit implements IMeasurable {
+public enum LengthUnit
+        implements IMeasurable {
 
-    FEET(12.0),
-    INCHES(1.0),
-    YARDS(36.0),
-    CENTIMETERS(0.393701);
+    FEET(12),
+    INCHES(1),
+    YARD(36);
 
-    private final double conversionFactor;
+    private final double factor;
 
-    LengthUnit(double conversionFactor) {
-        this.conversionFactor = conversionFactor;
+    LengthUnit(double factor) {
+        this.factor = factor;
     }
 
     @Override
-    public double getConversionFactor() {
-        return conversionFactor;
+    public double convertToBaseUnit(
+            double value) {
+
+        return value * factor;
     }
 
     @Override
-    public double convertToBaseUnit(double value) {
-        return value * conversionFactor;
-    }
+    public double convertFromBaseUnit(
+            double value) {
 
-    @Override
-    public double convertFromBaseUnit(double baseValue) {
-        return baseValue / conversionFactor;
-    }
-
-    @Override
-    public String getUnitName() {
-        return this.name();
+        return value / factor;
     }
 }

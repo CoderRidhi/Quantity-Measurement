@@ -1,43 +1,28 @@
 package com.apps.quantitymeasurement;
 
-public enum VolumeUnit implements IMeasurable {
+public enum VolumeUnit
+        implements IMeasurable {
 
-    LITRE(1.0, "Litre"),
-    MILLILITRE(0.001, "Millilitre"),
-    GALLON(3.78541, "Gallon");
+    LITRE(1000),
+    MILLILITRE(1);
 
-    private final double conversionFactor;
-    private final String unitName;
+    private final double factor;
 
-    VolumeUnit(
-            double conversionFactor,
-            String unitName) {
-
-        this.conversionFactor = conversionFactor;
-        this.unitName = unitName;
-    }
-
-    @Override
-    public double getConversionFactor() {
-        return conversionFactor;
+    VolumeUnit(double factor) {
+        this.factor = factor;
     }
 
     @Override
     public double convertToBaseUnit(
             double value) {
 
-        return value * conversionFactor;
+        return value * factor;
     }
 
     @Override
     public double convertFromBaseUnit(
-            double baseValue) {
+            double value) {
 
-        return baseValue / conversionFactor;
-    }
-
-    @Override
-    public String getUnitName() {
-        return unitName;
+        return value / factor;
     }
 }

@@ -8,15 +8,6 @@ public class Quantity<U extends IMeasurable> {
     private final U unit;
 
     public Quantity(double value, U unit) {
-
-        if (unit == null) {
-            throw new IllegalArgumentException("Unit cannot be null");
-        }
-
-        if (Double.isNaN(value) || Double.isInfinite(value)) {
-            throw new IllegalArgumentException("Invalid quantity value");
-        }
-
         this.value = value;
         this.unit = unit;
     }
@@ -29,167 +20,147 @@ public class Quantity<U extends IMeasurable> {
         return unit;
     }
 
-    // =========================
-    // CONVERT TO TARGET UNIT
-    // =========================
-
-    public Quantity<U> convertTo(U targetUnit) {
-
-        double baseValue =
-                unit.convertToBaseUnit(value);
-
-        double convertedValue =
-                targetUnit.convertFromBaseUnit(baseValue);
-
-        convertedValue =
-                Math.round(convertedValue * 100.0) / 100.0;
-
-        return new Quantity<>(convertedValue, targetUnit);
+    private void validate(Quantity<U> other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Quantity cannot be null");
+        }
     }
 
-    // =========================
-    // ADDITION
-    // =========================
+    private Quantity<U> performOperation(
+            Quantity<U> other,
+            ArithmeticOperation operation,
+            U resultUnit) {
 
-    public Quantity<U> add(Quantity<U> other) {
+        validate(other);
 
-        return add(other, this.unit);
+        double firstValue =
+                unit.convertToBaseUnit(value);
+
+        double secondValue =
+                other.unit.convertToBaseUnit(other.value);
+
+        double resultBaseValue;
+
+        switch (operation) {
+
+            case ADD:
+                resultBaseValue =
+                        firstValue + secondValue;
+                break;
+
+            case SUBTRACT:
+                resultBaseValue =
+                        firstValue - secondValue;
+                break;
+
+            case DIVIDE:
+                if (secondValue == 0) {
+                    throw new ArithmeticException(
+                            "Cannot divide by zero");
+                }
+
+                resultBaseValue =
+                        firstValue / secondValue;
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Unsupported operation");
+        }
+
+        double convertedResult =
+                resultUnit.convertFromBaseUnit(
+                        resultBaseValue);
+
+        return new Quantity<>(
+                convertedResult,
+                resultUnit);
     }
 
     public Quantity<U> add(
-            Quantity<U> other,
-            U targetUnit) {
+            Quantity<U> other) {
 
-        double thisBase =
-                this.unit.convertToBaseUnit(this.value);
-
-        double otherBase =
-                other.unit.convertToBaseUnit(other.value);
-
-        double totalBase =
-                thisBase + otherBase;
-
-        double result =
-                targetUnit.convertFromBaseUnit(totalBase);
-
-        result =
-                Math.round(result * 100.0) / 100.0;
-
-        return new Quantity<>(result, targetUnit);
+        return performOperation(
+                other,
+                ArithmeticOperation.ADD,
+                unit);
     }
 
-    // =========================
-// SUBTRACTION
-// =========================
-
-public Quantity<U> subtract(Quantity<U> other) {
-
-    return subtract(other, this.unit);
-}
-
-public Quantity<U> subtract(
+    public Quantity<U> add(
         Quantity<U> other,
         U targetUnit) {
 
-    if (other == null) {
-        throw new IllegalArgumentException("Quantity cannot be null");
-    }
+    validate(other);
 
-    if (targetUnit == null) {
-        throw new IllegalArgumentException("Target unit cannot be null");
-    }
+    double firstValue =
+            unit.convertToBaseUnit(value);
 
-    double thisBase =
-            this.unit.convertToBaseUnit(this.value);
-
-    double otherBase =
-            other.unit.convertToBaseUnit(other.value);
+    double secondValue =
+            other.unit.convertToBaseUnit(
+                    other.value);
 
     double resultBase =
-            thisBase - otherBase;
+            firstValue + secondValue;
 
     double result =
-            targetUnit.convertFromBaseUnit(resultBase);
+            targetUnit.convertFromBaseUnit(
+                    resultBase);
 
-    result =
-            Math.round(result * 100.0) / 100.0;
-
-    return new Quantity<>(result, targetUnit);
+    return new Quantity<>(
+            result,
+            targetUnit);
 }
+    public Quantity<U> subtract(
+            Quantity<U> other) {
 
-// =========================
-// DIVISION
-// =========================
-
-public double divide(Quantity<U> other) {
-
-    if (other == null) {
-        throw new IllegalArgumentException("Quantity cannot be null");
+        return performOperation(
+                other,
+                ArithmeticOperation.SUBTRACT,
+                unit);
     }
 
-    double thisBase =
-            this.unit.convertToBaseUnit(this.value);
+    public Quantity<U> divide(
+            Quantity<U> other) {
 
-    double otherBase =
-            other.unit.convertToBaseUnit(other.value);
-
-    if (otherBase == 0) {
-        throw new ArithmeticException("Division by zero");
+        return performOperation(
+                other,
+                ArithmeticOperation.DIVIDE,
+                unit);
     }
-
-    return thisBase / otherBase;
-}
-    // =========================
-    // EQUALITY
-    // =========================
 
     @Override
     public boolean equals(Object obj) {
 
-        if (this == obj) {
+        if (this == obj)
             return true;
-        }
 
-        if (obj == null ||
-                getClass() != obj.getClass()) {
+        if (!(obj instanceof Quantity<?>))
             return false;
-        }
 
         Quantity<?> other =
                 (Quantity<?>) obj;
 
-        // Cross-category prevention
-        if (this.unit.getClass() !=
-                other.unit.getClass()) {
-
-            return false;
-        }
-
         double thisBase =
-                this.unit.convertToBaseUnit(this.value);
+                unit.convertToBaseUnit(value);
 
         double otherBase =
-                other.unit.convertToBaseUnit(other.value);
+                ((IMeasurable) other.unit)
+                        .convertToBaseUnit(
+                                other.value);
 
-        return Double.compare(thisBase, otherBase) == 0;
+        return Math.abs(
+                thisBase - otherBase)
+                < 0.0001;
     }
 
     @Override
     public int hashCode() {
-
-        double baseValue =
-                unit.convertToBaseUnit(value);
-
-        return Objects.hash(baseValue, unit.getClass());
+        return Objects.hash(
+                unit.convertToBaseUnit(value));
     }
 
     @Override
     public String toString() {
-
-        return "Quantity(" +
-                value +
-                ", " +
-                unit.getUnitName() +
-                ")";
+        return value + " " + unit;
     }
 }

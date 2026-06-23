@@ -2,247 +2,100 @@ package com.apps.quantitymeasurement;
 
 public class QuantityMeasurementApp {
 
-        // =========================
-// GENERIC SUBTRACTION
-// =========================
-
-public static <U extends IMeasurable>
-Quantity<U> demonstrateSubtraction(
-        Quantity<U> q1,
-        Quantity<U> q2) {
-
-    return q1.subtract(q2);
-}
-
-public static <U extends IMeasurable>
-Quantity<U> demonstrateSubtraction(
-        Quantity<U> q1,
-        Quantity<U> q2,
-        U targetUnit) {
-
-    return q1.subtract(q2, targetUnit);
-}
-
-// =========================
-// GENERIC DIVISION
-// =========================
-
-public static <U extends IMeasurable>
-double demonstrateDivision(
-        Quantity<U> q1,
-        Quantity<U> q2) {
-
-    return q1.divide(q2);
-}
-
-    // =========================
-    // GENERIC EQUALITY
-    // =========================
-
-    public static <U extends IMeasurable>
-    boolean demonstrateEquality(
-            Quantity<U> q1,
-            Quantity<U> q2) {
-
-        return q1.equals(q2);
-    }
-
-    // =========================
-    // GENERIC CONVERSION
-    // =========================
-
-    public static <U extends IMeasurable>
-    Quantity<U> demonstrateConversion(
-            Quantity<U> quantity,
-            U targetUnit) {
-
-        return quantity.convertTo(targetUnit);
-    }
-
-    // =========================
-    // GENERIC ADDITION
-    // =========================
-
-    public static <U extends IMeasurable>
-    Quantity<U> demonstrateAddition(
-            Quantity<U> q1,
-            Quantity<U> q2) {
-
-        return q1.add(q2);
-    }
-
-    public static <U extends IMeasurable>
-    Quantity<U> demonstrateAddition(
-            Quantity<U> q1,
-            Quantity<U> q2,
-            U targetUnit) {
-
-        return q1.add(q2, targetUnit);
-    }
-
-    // =========================
-    // MAIN METHOD
-    // =========================
-
     public static void main(String[] args) {
 
-        System.out.println(
-                "===== LENGTH OPERATIONS =====");
+        // ==========================
+        // LENGTH
+        // ==========================
 
-        Quantity<LengthUnit> foot =
-                new Quantity<>(
-                        1.0,
+        Quantity<LengthUnit> feet =
+                new Quantity<>(1,
                         LengthUnit.FEET);
 
         Quantity<LengthUnit> inches =
-                new Quantity<>(
-                        12.0,
+                new Quantity<>(12,
                         LengthUnit.INCHES);
 
-        // Equality
-        boolean equal =
-                demonstrateEquality(
-                        foot,
-                        inches);
+        System.out.println("===== LENGTH =====");
 
         System.out.println(
-                "1 FOOT == 12 INCHES : "
-                        + equal);
-
-        // Conversion
-        Quantity<LengthUnit> converted =
-                demonstrateConversion(
-                        foot,
-                        LengthUnit.INCHES);
+                "Equality : "
+                        + feet.equals(inches));
 
         System.out.println(
-                "1 FOOT IN INCHES : "
-                        + converted);
-
-        // Addition
-        Quantity<LengthUnit> added =
-                demonstrateAddition(
-                        foot,
-                        inches,
-                        LengthUnit.FEET);
+                "Addition : "
+                        + feet.add(inches));
 
         System.out.println(
-                "1 FOOT + 12 INCHES : "
-                        + added);
-
-        // =========================
+                "Subtraction : "
+                        + new Quantity<>(2,
+                        LengthUnit.FEET)
+                        .subtract(inches));
 
         System.out.println(
-                "\n===== WEIGHT OPERATIONS =====");
+                "Division : "
+                        + new Quantity<>(2,
+                        LengthUnit.FEET)
+                        .divide(
+                                new Quantity<>(1,
+                                        LengthUnit.FEET)));
+
+        // ==========================
+        // WEIGHT
+        // ==========================
 
         Quantity<WeightUnit> kilogram =
-                new Quantity<>(
-                        1.0,
+                new Quantity<>(1,
                         WeightUnit.KILOGRAM);
 
         Quantity<WeightUnit> gram =
-                new Quantity<>(
-                        1000.0,
-                        WeightUnit.GRAM);
-
-        // Equality
-        boolean weightEqual =
-                demonstrateEquality(
-                        kilogram,
-                        gram);
-
-        System.out.println(
-                "1 KG == 1000 GRAM : "
-                        + weightEqual);
-
-        // Conversion
-        Quantity<WeightUnit> convertedWeight =
-                demonstrateConversion(
-                        kilogram,
+                new Quantity<>(500,
                         WeightUnit.GRAM);
 
         System.out.println(
-                "1 KG IN GRAMS : "
-                        + convertedWeight);
-
-        // Addition
-        Quantity<WeightUnit> addedWeight =
-                demonstrateAddition(
-                        kilogram,
-                        gram,
-                        WeightUnit.KILOGRAM);
+                "\n===== WEIGHT =====");
 
         System.out.println(
-                "1 KG + 1000 GRAM : "
-                        + addedWeight);
+                "Addition : "
+                        + kilogram.add(gram));
 
-        System.out.println("\n==============================");
-        System.out.println("VOLUME OPERATIONS");
-        System.out.println("==============================");
+        System.out.println(
+                "Subtraction : "
+                        + kilogram.subtract(gram));
 
-        Quantity<VolumeUnit> volume1 =
-                new Quantity<>(
-                        1.0,
+        System.out.println(
+                "Division : "
+                        + kilogram.divide(
+                                new Quantity<>(500,
+                                        WeightUnit.GRAM)));
+
+        // ==========================
+        // VOLUME
+        // ==========================
+
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> volume2 =
-                new Quantity<>(
-                        1000.0,
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(500,
                         VolumeUnit.MILLILITRE);
 
-        Quantity<VolumeUnit> volume3 =
-                new Quantity<>(
-                        1.0,
-                        VolumeUnit.GALLON);
+        System.out.println(
+                "\n===== VOLUME =====");
 
         System.out.println(
-                "1 Litre == 1000 Millilitres : "
-                        + volume1.equals(volume2));
+                "Addition : "
+                        + litre.add(milliLitre));
 
         System.out.println(
-                "1 Gallon in Litres : "
-                        + volume3.convertTo(
-                                VolumeUnit.LITRE));
+                "Subtraction : "
+                        + litre.subtract(milliLitre));
 
         System.out.println(
-                "1 Litre + 1000 Millilitres : "
-                        + volume1.add(volume2));
-
-        System.out.println(
-                "1 Litre + 1 Gallon in Millilitres : "
-                        + volume1.add(
-                                volume3,
-                                VolumeUnit.MILLILITRE));
-
-        // =========================
-        // CROSS CATEGORY CHECK
-        // =========================
-
-        Quantity<LengthUnit> oneFoot =
-        new Quantity<>(
-                1.0,
-                LengthUnit.FEET);
-
-        Quantity<WeightUnit> oneKg =
-                new Quantity<>(
-                        1.0,
-                        WeightUnit.KILOGRAM);
-
-        Quantity<VolumeUnit> oneLitre =
-                new Quantity<>(
-                        1.0,
-                        VolumeUnit.LITRE);
-
-        System.out.println(
-                "\nLength vs Weight : "
-                        + oneFoot.equals(oneKg));
-
-        System.out.println(
-                "Length vs Volume : "
-                        + oneFoot.equals(oneLitre));
-
-        System.out.println(
-                "Weight vs Volume : "
-                        + oneKg.equals(oneLitre));
+                "Division : "
+                        + litre.divide(
+                                new Quantity<>(500,
+                                        VolumeUnit.MILLILITRE)));
     }
 }

@@ -6,194 +6,193 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class VolumeTest {
 
-    private static final double EPSILON = 0.0001;
-
     @Test
-    public void testLitreEquality() {
-
-        Quantity<VolumeUnit> v1 =
-                new Quantity<>(
-                        1.0,
+    public void givenZeroLitreAndZeroLitre_ShouldBeEqual() {
+        Quantity<VolumeUnit> litre1 =
+                new Quantity<>(0,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> v2 =
-                new Quantity<>(
-                        1.0,
+        Quantity<VolumeUnit> litre2 =
+                new Quantity<>(0,
                         VolumeUnit.LITRE);
 
-        assertEquals(v1, v2);
+        assertEquals(litre1, litre2);
     }
 
     @Test
-    public void testLitreToMillilitreEquality() {
-
+    public void givenOneLitreAndThousandMilliLitre_ShouldBeEqual() {
         Quantity<VolumeUnit> litre =
-                new Quantity<>(
-                        1.0,
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> milli =
-                new Quantity<>(
-                        1000.0,
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(1000,
                         VolumeUnit.MILLILITRE);
 
-        assertEquals(litre, milli);
+        assertEquals(litre, milliLitre);
     }
 
     @Test
-    public void testGallonToLitreEquality() {
-
-        Quantity<VolumeUnit> gallon =
-                new Quantity<>(
-                        1.0,
-                        VolumeUnit.GALLON);
-
+    public void givenOneLitreAndFiveHundredMilliLitre_WhenAdded_ShouldReturnOnePointFiveLitre() {
         Quantity<VolumeUnit> litre =
-                new Quantity<>(
-                        3.78541,
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        assertEquals(gallon, litre);
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(500,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(1.5,
+                        VolumeUnit.LITRE);
+
+        assertEquals(expected,
+                litre.add(milliLitre));
     }
 
     @Test
-    public void testConvertLitreToMillilitre() {
+    public void givenFiveHundredMilliLitreAndFiveHundredMilliLitre_WhenAdded_ShouldReturnOneLitre() {
+        Quantity<VolumeUnit> first =
+                new Quantity<>(500,
+                        VolumeUnit.MILLILITRE);
 
+        Quantity<VolumeUnit> second =
+                new Quantity<>(500,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(1000,
+                        VolumeUnit.MILLILITRE);
+
+        assertEquals(expected,
+                first.add(second));
+    }
+
+    @Test
+    public void givenOneLitreAndFiveHundredMilliLitre_WhenSubtracted_ShouldReturnZeroPointFiveLitre() {
         Quantity<VolumeUnit> litre =
-                new Quantity<>(
-                        1.0,
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> result =
-                litre.convertTo(
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(500,
                         VolumeUnit.MILLILITRE);
 
-        assertEquals(
-                1000.0,
-                result.getValue(),
-                EPSILON);
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(0.5,
+                        VolumeUnit.LITRE);
+
+        assertEquals(expected,
+                litre.subtract(milliLitre));
     }
 
     @Test
-    public void testConvertMillilitreToLitre() {
-
-        Quantity<VolumeUnit> milli =
-                new Quantity<>(
-                        1000.0,
-                        VolumeUnit.MILLILITRE);
-
-        Quantity<VolumeUnit> result =
-                milli.convertTo(
-                        VolumeUnit.LITRE);
-
-        assertEquals(
-                1.0,
-                result.getValue(),
-                EPSILON);
-    }
-
-    @Test
-    public void testConvertGallonToLitre() {
-
-        Quantity<VolumeUnit> gallon =
-                new Quantity<>(
-                        1.0,
-                        VolumeUnit.GALLON);
-
-        Quantity<VolumeUnit> result =
-                gallon.convertTo(
-                        VolumeUnit.LITRE);
-
-        assertEquals(
-                3.78541,
-                result.getValue(),
-                EPSILON);
-    }
-
-    @Test
-    public void testAdditionLitrePlusLitre() {
-
-        Quantity<VolumeUnit> v1 =
-                new Quantity<>(
-                        1.0,
-                        VolumeUnit.LITRE);
-
-        Quantity<VolumeUnit> v2 =
-                new Quantity<>(
-                        2.0,
-                        VolumeUnit.LITRE);
-
-        Quantity<VolumeUnit> result =
-                v1.add(v2);
-
-        assertEquals(
-                3.0,
-                result.getValue(),
-                EPSILON);
-    }
-
-    @Test
-    public void testAdditionLitrePlusMillilitre() {
-
+    public void givenOneLitreAndThousandMilliLitre_WhenSubtracted_ShouldReturnZeroLitre() {
         Quantity<VolumeUnit> litre =
-                new Quantity<>(
-                        1.0,
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> milli =
-                new Quantity<>(
-                        1000.0,
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(1000,
                         VolumeUnit.MILLILITRE);
 
-        Quantity<VolumeUnit> result =
-                litre.add(milli);
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(0,
+                        VolumeUnit.LITRE);
 
-        assertEquals(
-                2.0,
-                result.getValue(),
-                EPSILON);
+        assertEquals(expected,
+                litre.subtract(milliLitre));
     }
 
     @Test
-    public void testAdditionWithTargetUnit() {
+    public void givenTwoLitreAndOneLitre_WhenDivided_ShouldReturnTwoLitre() {
+        Quantity<VolumeUnit> first =
+                new Quantity<>(2,
+                        VolumeUnit.LITRE);
 
+        Quantity<VolumeUnit> second =
+                new Quantity<>(1,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(2,
+                        VolumeUnit.LITRE);
+
+        assertEquals(expected,
+                first.divide(second));
+    }
+
+    @Test
+    public void givenThousandMilliLitreAndFiveHundredMilliLitre_WhenDivided_ShouldReturnTwoMilliLitre() {
+        Quantity<VolumeUnit> first =
+                new Quantity<>(1000,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> second =
+                new Quantity<>(500,
+                        VolumeUnit.MILLILITRE);
+
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(2,
+                        VolumeUnit.MILLILITRE);
+
+        assertEquals(expected,
+                first.divide(second));
+    }
+
+    @Test
+    public void givenOneLitreAndFiveHundredMilliLitre_WhenAddedInMilliLitre_ShouldReturnFifteenHundredMilliLitre() {
         Quantity<VolumeUnit> litre =
-                new Quantity<>(
-                        1.0,
+                new Quantity<>(1,
                         VolumeUnit.LITRE);
 
-        Quantity<VolumeUnit> milli =
-                new Quantity<>(
-                        1000.0,
+        Quantity<VolumeUnit> milliLitre =
+                new Quantity<>(500,
                         VolumeUnit.MILLILITRE);
 
-        Quantity<VolumeUnit> result =
-                litre.add(
-                        milli,
+        Quantity<VolumeUnit> expected =
+                new Quantity<>(1500,
                         VolumeUnit.MILLILITRE);
 
-        assertEquals(
-                2000.0,
-                result.getValue(),
-                EPSILON);
+        assertEquals(expected,
+                litre.add(milliLitre,
+                        VolumeUnit.MILLILITRE));
     }
 
     @Test
-    public void testVolumeUnitConversionFactor() {
+    public void givenNullQuantity_WhenAdd_ShouldThrowException() {
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1,
+                        VolumeUnit.LITRE);
 
-        assertEquals(
-                1.0,
-                VolumeUnit.LITRE.getConversionFactor(),
-                EPSILON);
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> litre.add(null));
+    }
 
-        assertEquals(
-                0.001,
-                VolumeUnit.MILLILITRE.getConversionFactor(),
-                EPSILON);
+    @Test
+    public void givenNullQuantity_WhenSubtract_ShouldThrowException() {
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1,
+                        VolumeUnit.LITRE);
 
-        assertEquals(
-                3.78541,
-                VolumeUnit.GALLON.getConversionFactor(),
-                EPSILON);
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> litre.subtract(null));
+    }
+
+    @Test
+    public void givenDivisionByZero_WhenDivide_ShouldThrowException() {
+        Quantity<VolumeUnit> litre =
+                new Quantity<>(1,
+                        VolumeUnit.LITRE);
+
+        Quantity<VolumeUnit> zero =
+                new Quantity<>(0,
+                        VolumeUnit.MILLILITRE);
+
+        assertThrows(
+                ArithmeticException.class,
+                () -> litre.divide(zero));
     }
 }
