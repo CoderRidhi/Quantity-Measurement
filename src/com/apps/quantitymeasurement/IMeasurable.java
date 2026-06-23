@@ -2,9 +2,20 @@ package com.apps.quantitymeasurement;
 
 public interface IMeasurable {
 
-    double convertToBaseUnit(
-            double value);
+    SupportsArithmetic supportsArithmetic =
+            () -> true;
 
-    double convertFromBaseUnit(
-            double value);
+    double convertToBaseUnit(double value);
+
+    double convertFromBaseUnit(double value);
+
+    default boolean supportsArithmetic() {
+        return supportsArithmetic.isSupported();
+    }
+
+    default void validateOperationSupport(
+            String operation) {
+
+        // default = supported
+    }
 }

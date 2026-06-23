@@ -33,6 +33,9 @@ public class Quantity<U extends IMeasurable> {
 
         validate(other);
 
+        unit.validateOperationSupport(
+        operation.name());
+
         double firstValue =
                 unit.convertToBaseUnit(value);
 
@@ -128,8 +131,26 @@ public class Quantity<U extends IMeasurable> {
                 unit);
     }
 
+    public Quantity<U> convertTo(
+        U targetUnit) {
+
+    double baseValue =
+            unit.convertToBaseUnit(
+                    value);
+
+    double converted =
+            targetUnit
+                    .convertFromBaseUnit(
+                            baseValue);
+
+    return new Quantity<>(
+            converted,
+            targetUnit);
+    }
+
     @Override
     public boolean equals(Object obj) {
+
 
         if (this == obj)
             return true;
@@ -139,6 +160,11 @@ public class Quantity<U extends IMeasurable> {
 
         Quantity<?> other =
                 (Quantity<?>) obj;
+
+        if (other.unit.getClass()!= unit.getClass()) 
+        {
+            return false;
+        }
 
         double thisBase =
                 unit.convertToBaseUnit(value);
@@ -163,4 +189,6 @@ public class Quantity<U extends IMeasurable> {
     public String toString() {
         return value + " " + unit;
     }
+
+    
 }

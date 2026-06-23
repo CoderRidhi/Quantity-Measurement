@@ -97,5 +97,67 @@ public class QuantityMeasurementApp {
                         + litre.divide(
                                 new Quantity<>(500,
                                         VolumeUnit.MILLILITRE)));
-    }
+
+        ////////////Temperature
+
+        System.out.println(
+                "\n===== TEMPERATURE =====");
+
+        Quantity<TemperatureUnit> celsius =
+                new Quantity<>(
+                        0,
+                        TemperatureUnit.CELSIUS);
+
+        Quantity<TemperatureUnit> fahrenheit =
+                new Quantity<>(
+                        32,
+                        TemperatureUnit.FAHRENHEIT);
+
+        Quantity<TemperatureUnit> kelvin =
+                new Quantity<>(
+                        273.15,
+                        TemperatureUnit.KELVIN);
+
+        System.out.println(
+                "0C == 32F : "
+                        + celsius.equals(
+                        fahrenheit));
+
+        System.out.println(
+                "0C == 273.15K : "
+                        + celsius.equals(
+                        kelvin));
+
+        System.out.println(
+                "100C -> F : "
+                        + new Quantity<>(
+                        100,
+                        TemperatureUnit.CELSIUS)
+                        .convertTo(
+                                TemperatureUnit
+                                        .FAHRENHEIT));
+
+        System.out.println(
+                "32F -> C : "
+                        + new Quantity<>(
+                        32,
+                        TemperatureUnit.FAHRENHEIT)
+                        .convertTo(
+                                TemperatureUnit
+                                        .CELSIUS));
+
+        try {
+
+        celsius.add(
+                new Quantity<>(
+                        10,
+                        TemperatureUnit
+                                .CELSIUS));
+
+        } catch (Exception e) {
+
+        System.out.println(
+                e.getMessage());
+        }
+}
 }
