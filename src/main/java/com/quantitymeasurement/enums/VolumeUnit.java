@@ -1,15 +1,14 @@
-package com.apps.quantitymeasurement;
+package com.quantitymeasurement;
 
-public enum LengthUnit
+public enum VolumeUnit
         implements IMeasurable {
 
-    FEET(12),
-    INCHES(1),
-    YARD(36);
+    LITRE(1000),
+    MILLILITRE(1);
 
     private final double factor;
 
-    LengthUnit(double factor) {
+    VolumeUnit(double factor) {
         this.factor = factor;
     }
 

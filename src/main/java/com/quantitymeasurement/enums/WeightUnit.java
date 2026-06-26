@@ -1,4 +1,4 @@
-package com.apps.quantitymeasurement;
+package com.quantitymeasurement;
 
 public enum WeightUnit
         implements IMeasurable {

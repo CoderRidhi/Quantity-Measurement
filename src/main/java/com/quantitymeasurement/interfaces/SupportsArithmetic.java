@@ -1,4 +1,4 @@
-package com.apps.quantitymeasurement;
+package com.quantitymeasurement;
 
 @FunctionalInterface
 public interface SupportsArithmetic {
