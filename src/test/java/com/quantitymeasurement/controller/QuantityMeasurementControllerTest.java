@@ -1,27 +1,79 @@
-package com.quantitymeasurement.controller;
+package com.app.quantitymeasurement.controller;
 
-import com.quantitymeasurement.model.QuantityDTO;
-import com.quantitymeasurement.repository.QuantityMeasurementCacheRepository;
-import com.quantitymeasurement.service.QuantityMeasurementServiceImpl;
+import com.app.quantitymeasurement.entity.Quantity;
+import com.app.quantitymeasurement.unit.LengthUnit;
+import com.app.quantitymeasurement.service.IQuantityService;
+import com.app.quantitymeasurement.factory.QuantityMeasurementFactory;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class QuantityMeasurementControllerTest {
 
     @Test
-    void shouldCompareQuantities() {
+    public void testControllerIsNotNull() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        assertNotNull(controller);
+    }
 
-        QuantityMeasurementController controller =
-                new QuantityMeasurementController(
-                        new QuantityMeasurementServiceImpl(
-                                new QuantityMeasurementCacheRepository()));
+    @Test
+    public void testControllerInitializationWithService() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        assertNotNull(controller);
+    }
 
-        boolean result =
-                controller.compareQuantities(
-                        new QuantityDTO(10, "FEET"),
-                        new QuantityDTO(10, "FEET"));
+    @Test
+    public void testAddQuantities() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        
+        Quantity<LengthUnit> q1 = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> q2 = new Quantity<>(1.0, LengthUnit.FEET);
 
-        assertTrue(result);
+        Quantity<LengthUnit> result = controller.add(q1, q2, LengthUnit.FEET);
+
+        assertNotNull(result);
+        assertEquals(2.0, result.getValue(), 0.001);
+    }
+
+    @Test
+    public void testSubtractQuantities() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        
+        Quantity<LengthUnit> q1 = new Quantity<>(2.0, LengthUnit.FEET);
+        Quantity<LengthUnit> q2 = new Quantity<>(1.0, LengthUnit.FEET);
+
+        Quantity<LengthUnit> result = controller.subtract(q1, q2, LengthUnit.FEET);
+
+        assertNotNull(result);
+        assertEquals(1.0, result.getValue(), 0.001);
+    }
+
+    @Test
+    public void testDivideQuantities() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        
+        Quantity<LengthUnit> q1 = new Quantity<>(4.0, LengthUnit.FEET);
+        Quantity<LengthUnit> q2 = new Quantity<>(2.0, LengthUnit.FEET);
+
+        double result = controller.divide(q1, q2);
+
+        assertEquals(2.0, result, 0.001);
+    }
+
+    @Test
+    public void testConvertQuantity() {
+        IQuantityService service = QuantityMeasurementFactory.getService();
+        QuantityMeasurementController controller = new QuantityMeasurementController(service);
+        
+        Quantity<LengthUnit> quantity = new Quantity<>(1.0, LengthUnit.FEET);
+
+        Quantity<LengthUnit> result = controller.convert(quantity, LengthUnit.FEET);
+
+        assertNotNull(result);
+        assertEquals(LengthUnit.FEET, result.getUnit());
     }
 }
