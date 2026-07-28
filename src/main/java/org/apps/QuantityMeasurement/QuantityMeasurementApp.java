@@ -12,5 +12,6 @@ public class QuantityMeasurementApp {
                 QuantityMeasurementApp.class,
                 args
         );
+        
     }
 }

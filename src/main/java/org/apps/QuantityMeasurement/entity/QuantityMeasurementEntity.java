@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "quantity_measurement_history")
+@Table(name = "quantity_measurement")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -68,6 +68,9 @@ public class QuantityMeasurementEntity {
 
     // Audit
 
+    @Column(nullable = false)
+    private String userEmail;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -77,55 +80,5 @@ public class QuantityMeasurementEntity {
         createdAt = LocalDateTime.now();
     }
 
-    public Double getThisValue() {
-    return this.thisValue;
-}
 
-    public String getThisUnit() {
-        return this.thisUnit;
-    }
-
-    public String getThisMeasurementType() {
-        return this.thisMeasurementType;
-    }
-
-    public Double getThatValue() {
-        return this.thatValue;
-    }
-
-    public String getThatUnit() {
-        return this.thatUnit;
-    }
-
-    public String getThatMeasurementType() {
-        return this.thatMeasurementType;
-    }
-
-    public String getOperation() {
-        return this.operation;
-    }
-
-    public Double getResultValue() {
-        return this.resultValue;
-    }
-
-    public String getResultUnit() {
-        return this.resultUnit;
-    }
-
-    public String getResultMeasurementType() {
-        return this.resultMeasurementType;
-    }
-
-    public String getResultString() {
-        return this.resultString;
-    }
-
-    public String getErrorMessage() {
-        return this.errorMessage;
-    }
-
-    public boolean isError() {
-        return this.isError;
-    }   
 }
